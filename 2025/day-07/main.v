@@ -52,8 +52,8 @@ fn timelines(p int, lines [][]u8, mut cache map[int]i64) i64 {
 	} else if lines.len == 1 {
 		result = 1
 	} else if lines[0][p] == split {
-		result = timelines(p - 1, lines[1..lines.len], mut cache) + timelines(p +
-			1, lines[1..lines.len], mut cache)
+		result = timelines(p - 1, lines[1..lines.len], mut cache)
+		result += timelines(p + 1, lines[1..lines.len], mut cache)
 	} else {
 		result = timelines(p, lines[1..lines.len], mut cache)
 	}
