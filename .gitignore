@@ -5,3 +5,5 @@ target/
 input.txt
 input
 input_test
+bin/
+obj/
